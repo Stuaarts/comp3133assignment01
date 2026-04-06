@@ -1,0 +1,284 @@
+{
+  "info": {
+    "_postman_id": "5451e577-dcf0-469e-817e-e40192589104",
+    "name": "COMP3133 Assignment 1 - 101500671",
+    "description": "Postman collection for COMP3133 Assignment 1 (Employee Management System - GraphQL) for student 101500671.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "48182130",
+    "_collection_link": "https://go.postman.co/collection/48182130-5451e577-dcf0-469e-817e-e40192589104?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Signup User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation Signup($input: SignupInput!) { signupUser(input: $input) { token user { id username email } message } }\",\n  \"variables\": {\n    \"input\": {\n      \"username\": \"demoUser\",\n      \"email\": \"demo@example.com\",\n      \"password\": \"password123\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login User (save token)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "  var data = pm.response.json();",
+              "  var token = data && data.data && data.data.loginUser && data.data.loginUser.token;",
+              "  if (token) {",
+              "    pm.collectionVariables.set('jwtToken', token);",
+              "    console.log('JWT token saved to collection variables');",
+              "  }",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query Login($input: LoginInput!) { loginUser(input: $input) { token user { id username email } message } }\",\n  \"variables\": {\n    \"input\": {\n      \"usernameOrEmail\": \"demoUser\",\n      \"password\": \"password123\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Add Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation AddEmployee($input: EmployeeInput!) { addEmployee(input: $input) { id first_name last_name email department salary employee_photo } }\",\n  \"variables\": {\n    \"input\": {\n      \"first_name\": \"John\",\n      \"last_name\": \"Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"gender\": \"Male\",\n      \"designation\": \"Developer\",\n      \"salary\": 5000,\n      \"date_of_joining\": \"2026-02-01\",\n      \"department\": \"IT\",\n      \"employee_photo\": \"https://res.cloudinary.com/ddt7tinym/image/upload/sample.jpg\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Employees",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query GetAll { getAllEmployees { id first_name last_name email department salary employee_photo } }\",\n  \"variables\": {}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Employee By ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query GetById($eid: ID!) { getEmployeeById(eid: $eid) { id first_name last_name email department salary employee_photo } }\",\n  \"variables\": {\n    \"eid\": \"<REPLACE_WITH_EMPLOYEE_ID>\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Employees by Department",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"query SearchByDepartment($department: String) { searchEmployeesByDesignationOrDepartment(department: $department) { id first_name last_name designation department } }\",\n  \"variables\": {\n    \"department\": \"IT\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Employee By ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation UpdateEmployee($eid: ID!, $input: EmployeeUpdateInput!) { updateEmployeeById(eid: $eid, input: $input) { id first_name last_name salary department } }\",\n  \"variables\": {\n    \"eid\": \"<REPLACE_WITH_EMPLOYEE_ID>\",\n    \"input\": {\n      \"salary\": 6000\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Employee By ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation DeleteEmployee($eid: ID!) { deleteEmployeeById(eid: $eid) { success message } }\",\n  \"variables\": {\n    \"eid\": \"<REPLACE_WITH_EMPLOYEE_ID>\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/graphql",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "4000",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "jwtToken",
+      "value": ""
+    }
+  ]
+}

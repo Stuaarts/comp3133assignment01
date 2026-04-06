@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>COMP3133 Employee Management GraphQL</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell-unique">
+      <header class="app-header-unique">
+        <h1>Employee Management System – GraphQL</h1>
+        <p>COMP3133 Assignment 1 • Lucas Tavares Criscuolo (101500671)</p>
+      </header>
+      <main class="app-main-unique">
+        <section class="card-unique">
+          <h2>Quick Start</h2>
+          <ol>
+            <li>Open <code>/graphql</code> in your browser.</li>
+            <li>Run a <strong>signupUser</strong> mutation.</li>
+            <li>Copy the returned <strong>token</strong>.</li>
+            <li>
+              In GraphiQL, add header:
+              <code>{ "Authorization": "Bearer &lt;token&gt;" }</code>.
+            </li>
+            <li>Test employee queries and mutations.</li>
+          </ol>
+        </section>
+        <section class="card-unique">
+          <h2>Example Signup Mutation</h2>
+          <pre><code>mutation Signup {
+  signupUser(input: {
+    username: "demoUser"
+    email: "demo@example.com"
+    password: "password123"
+  }) {
+    token
+    user {
+      id
+      username
+      email
+    }
+    message
+  }
+}</code></pre>
+        </section>
+        <section class="card-unique">
+          <h2>Example Add Employee Mutation</h2>
+          <pre><code>mutation AddEmployee {
+  addEmployee(input: {
+    first_name: "John"
+    last_name: "Doe"
+    email: "john.doe@example.com"
+    gender: "Male"
+    designation: "Developer"
+    salary: 5000
+    date_of_joining: "2026-02-01"
+    department: "IT"
+    employee_photo: "https://res.cloudinary.com/&lt;cloud_name&gt;/image/upload/sample.jpg"
+  }) {
+    id
+    first_name
+    last_name
+    department
+    employee_photo
+  }
+}</code></pre>
+        </section>
+      </main>
+      <footer class="app-footer-unique">
+        <span>Student: Lucas Tavares Criscuolo • ID: 101500671</span>
+      </footer>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,163 @@
+:root {
+  --blue-deep-unique: #0b2c5f;
+  --blue-soft-unique: #1e4f8a;
+  --blue-accent-unique: #3fa9f5;
+  --blue-muted-unique: #e1f0ff;
+  --white-pure-unique: #ffffff;
+  --shadow-soft-unique: 0 16px 40px rgba(4, 24, 54, 0.35);
+  --radius-xl-unique: 18px;
+  --radius-lg-unique: 12px;
+  --font-main-unique: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-main-unique);
+  background: radial-gradient(circle at top left, #163b73 0, #020817 55%);
+  color: var(--white-pure-unique);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.app-shell-unique {
+  max-width: 1080px;
+  width: 100%;
+  margin: 32px 16px;
+  background: linear-gradient(145deg, rgba(14, 31, 63, 0.98), rgba(9, 19, 43, 0.98));
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft-unique);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(119, 169, 255, 0.35);
+}
+
+.app-header-unique {
+  padding: 24px 28px 16px;
+  border-bottom: 1px solid rgba(112, 160, 255, 0.35);
+  background: linear-gradient(
+    120deg,
+    rgba(8, 31, 78, 0.96),
+    rgba(10, 50, 110, 0.96)
+  );
+}
+
+.app-header-unique h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+  letter-spacing: 0.04em;
+}
+
+.app-header-unique p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 0.98rem;
+}
+
+.app-main-unique {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 18px;
+  padding: 20px 22px 24px;
+}
+
+.card-unique {
+  background: radial-gradient(circle at top left, #244b88 0, #0a1938 55%);
+  border-radius: var(--radius-xl-unique);
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(111, 167, 255, 0.38);
+  box-shadow: 0 10px 26px rgba(4, 20, 44, 0.85);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-unique::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 12% 0,
+    rgba(101, 181, 255, 0.65),
+    transparent 60%
+  );
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.card-unique h2 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+}
+
+.card-unique ol {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.96rem;
+}
+
+.card-unique li + li {
+  margin-top: 4px;
+}
+
+code {
+  background: rgba(2, 18, 46, 0.9);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: var(--blue-accent-unique);
+  font-size: 0.85rem;
+}
+
+pre {
+  margin: 4px 0 0;
+  padding: 10px 12px;
+  background: rgba(2, 16, 41, 0.96);
+  border-radius: var(--radius-lg-unique);
+  overflow-x: auto;
+  border: 1px solid rgba(96, 150, 255, 0.35);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  color: var(--blue-muted-unique);
+}
+
+.app-footer-unique {
+  padding: 12px 22px 16px;
+  border-top: 1px solid rgba(116, 160, 240, 0.4);
+  font-size: 0.86rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(
+    120deg,
+    rgba(6, 25, 64, 0.98),
+    rgba(7, 28, 73, 0.98)
+  );
+  color: rgba(216, 230, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .app-main-unique {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-shell-unique {
+    margin: 12px 10px;
+  }
+
+  .app-header-unique {
+    padding: 18px 18px 12px;
+  }
+}
+
